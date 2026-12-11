@@ -160,7 +160,7 @@ let new_library ~(notebook:Notebook.notebook) : (string * Path.root) option =
   let root_path_hbox = GPack.hbox ~spacing:8 ~packing:(grid#attach ~left:1 ~top:0) () in
   let name_l = GMisc.label ~text:"Name" ~packing:(grid#attach ~left:0 ~top:1) () in
   let name_e = GEdit.entry ~packing:(grid#attach ~left:1 ~top:1) () in
-  let root_path_e = GMisc.label ~packing:(root_path_hbox#pack) () in
+  let root_path_e = GMisc.label ~show:false ~packing:(root_path_hbox#pack) () in
   let root_path_b = GButton.button ~label:"Choose" ~packing:(root_path_hbox#pack) () in
   let doc_type_l = GMisc.label ~text:"Type" ~packing:(grid#attach ~left:0 ~top:2) () in
   let doc_type_combo = GEdit.combo_box_text ~active:0 ~strings:["article"; "book"]
@@ -176,6 +176,7 @@ let new_library ~(notebook:Notebook.notebook) : (string * Path.root) option =
           | Some path -> path
           | None -> "" in
         root_path_e#set_text root_path;
+        root_path_e#set_visible (root_path <> "");
         let default_name = (Path.get_leaf (Path.mk_root root_path)) in
         (if name_e#text = "" then
            name_e#set_text (Path.string_of_name default_name))
